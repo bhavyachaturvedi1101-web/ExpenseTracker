@@ -1,0 +1,274 @@
+{
+	"info": {
+		"_postman_id": "expense-tracker-api-collection",
+		"name": "Expense Tracker API",
+		"description": "Complete API collection for the Expense Tracker backend application.\nBase URL: http://localhost:8080",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080"
+		},
+		{
+			"key": "userId",
+			"value": "1"
+		},
+		{
+			"key": "categoryId",
+			"value": "1"
+		},
+		{
+			"key": "expenseId",
+			"value": "1"
+		}
+	],
+	"item": [
+		{
+			"name": "Home API",
+			"item": [
+				{
+					"name": "Service health/home",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/",
+							"host": ["{{baseUrl}}"],
+							"path": [""]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "User APIs",
+			"item": [
+				{
+					"name": "Register a new user",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Rahul Sharma\",\n    \"email\": \"rahul.sharma@example.com\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users"]
+						}
+					}
+				},
+				{
+					"name": "Get user details by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Category APIs",
+			"item": [
+				{
+					"name": "Create a new category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Food\",\n    \"monthlyBudget\": 5000.00\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}/categories",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}", "categories"]
+						}
+					}
+				},
+				{
+					"name": "List all categories for a user",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}/categories",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}", "categories"]
+						}
+					}
+				},
+				{
+					"name": "Update category name or budget",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Food & Dining\",\n    \"monthlyBudget\": 6000.00\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}/categories/{{categoryId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}", "categories", "{{categoryId}}"]
+						}
+					}
+				},
+				{
+					"name": "Delete a category (no expenses allowed)",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}/categories/{{categoryId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}", "categories", "{{categoryId}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Expense APIs",
+			"item": [
+				{
+					"name": "Add a new expense",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"amount\": 250.00,\n    \"description\": \"Lunch at office canteen\",\n    \"expenseDate\": \"2025-05-10\",\n    \"categoryId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}/expenses",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}", "expenses"]
+						}
+					}
+				},
+				{
+					"name": "List expenses (paginated & sortable)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}/expenses?page=0&size=10&sortBy=date&direction=desc",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}", "expenses"],
+							"query": [
+								{ "key": "page", "value": "0" },
+								{ "key": "size", "value": "10" },
+								{ "key": "sortBy", "value": "date" },
+								{ "key": "direction", "value": "desc" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Get a specific expense by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}/expenses/{{expenseId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}", "expenses", "{{expenseId}}"]
+						}
+					}
+				},
+				{
+					"name": "Update an expense",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"amount\": 300.00,\n    \"description\": \"Updated lunch expense\",\n    \"expenseDate\": \"2025-05-10\",\n    \"categoryId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}/expenses/{{expenseId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}", "expenses", "{{expenseId}}"]
+						}
+					}
+				},
+				{
+					"name": "Delete an expense",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}/expenses/{{expenseId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}", "expenses", "{{expenseId}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Search & Summary APIs",
+			"item": [
+				{
+					"name": "Search expenses (filter by category, date, amount)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}/expenses/search?categoryId=1&startDate=2025-05-01&endDate=2025-05-31&minAmount=100&maxAmount=5000&page=0&size=10&sortBy=date&direction=desc",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}", "expenses", "search"],
+							"query": [
+								{ "key": "categoryId", "value": "1" },
+								{ "key": "startDate", "value": "2025-05-01" },
+								{ "key": "endDate", "value": "2025-05-31" },
+								{ "key": "minAmount", "value": "100" },
+								{ "key": "maxAmount", "value": "5000" },
+								{ "key": "page", "value": "0" },
+								{ "key": "size", "value": "10" },
+								{ "key": "sortBy", "value": "date" },
+								{ "key": "direction", "value": "desc" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Monthly budget summary per category",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}/summary",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}", "summary"]
+						}
+					}
+				}
+			]
+		}
+	]
+}

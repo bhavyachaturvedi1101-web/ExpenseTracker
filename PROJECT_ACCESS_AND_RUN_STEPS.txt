@@ -1,0 +1,62 @@
+Expense Tracker API - Access and Run Steps
+==========================================
+
+1) Access project from GitHub
+-----------------------------
+1. Open GitHub and go to your repository URL.
+2. Clone it:
+   git clone <your-repo-url>
+3. Move into project folder:
+   cd Task_Of_Indira_Securities
+
+
+2) Prerequisites
+----------------
+- Java 17 installed
+- Maven installed
+- MySQL 8+ installed and running
+- Postman (optional, for API testing)
+
+
+3) Database setup
+-----------------
+1. Open MySQL.
+2. Run the SQL script:
+   schema.sql
+3. This creates required tables and sample data.
+
+
+4) Configure credentials (use your own)
+---------------------------------------
+Open:
+src/main/resources/application.yml
+
+Set your own DB credentials:
+- spring.datasource.username
+- spring.datasource.password 
+in application.yml file
+
+Do not use someone else's credentials.
+
+
+5) Run the project
+------------------
+From project root, run:
+  mvn spring-boot:run
+
+If app starts successfully, API runs at:
+  http://localhost:8080
+
+
+6) Quick health check
+---------------------
+Open in browser or Postman:
+  GET http://localhost:8080/
+
+
+7) Test APIs in Postman
+-----------------------
+1. Import:
+   Expense_Tracker_API.postman_collection.json
+2. Follow:
+   POSTMAN_API_TEST_FLOW.txt

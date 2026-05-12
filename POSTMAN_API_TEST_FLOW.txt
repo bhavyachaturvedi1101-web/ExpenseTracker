@@ -1,0 +1,191 @@
+Expense Tracker API - Project Flow and Postman Testing Guide
+=============================================================
+
+1) What this project is
+-----------------------
+This is a backend API project (no website UI required).
+You verify the project by running Spring Boot and testing endpoints in Postman.
+
+
+2) High-level project flow
+--------------------------
+1. Check Home endpoint
+2. Create User
+3. Create Category for that User
+4. Create Expense under that Category
+5. List/Get/Update/Search Expenses
+6. View Monthly Summary
+7. Delete Expense first
+8. Delete Category after expense deletion
+
+
+3) Run project before Postman testing
+-------------------------------------
+1. Import schema.sql into MySQL.
+2. Confirm DB credentials in:
+   src\main\resources\application.yml
+3. Run app:
+   mvn spring-boot:run
+4. Verify app running:
+   GET http://localhost:8080/ (Home endpoint)
+
+
+4) Postman setup
+----------------
+Use direct IDs in this guide:
+- userId = 1
+- categoryId = 1
+- expenseId = 1
+
+For requests with JSON body, add header:
+- Content-Type: application/json
+
+
+5) API testing order with URI syntax and body
+---------------------------------------------
+
+[A] Home Endpoint (Health Check)
+Method: GET
+URI: http://localhost:8080/
+Body: No
+Expected: 200 (response includes service/status/basePath)
+
+[B] Create User
+Method: POST
+URI: http://localhost:8080/api/users
+Body: Yes (raw -> JSON)
+{
+  "name": "Rahul Sharma",
+  "email": "rahul.sharma@example.com"
+}
+Expected: 201
+
+[C] Get User by ID
+Method: GET
+URI: http://localhost:8080/api/users/1
+Body: No
+Expected: 200
+
+[D] Create Category
+Method: POST
+URI: http://localhost:8080/api/users/1/categories
+Body: Yes (raw -> JSON)
+{
+  "name": "Food",
+  "monthlyBudget": 5000.00
+}
+Expected: 201
+
+[E] List Categories
+Method: GET
+URI: http://localhost:8080/api/users/1/categories
+Body: No
+Expected: 200
+
+[F] Update Category
+Method: PUT
+URI: http://localhost:8080/api/users/1/categories/1
+Body: Yes (raw -> JSON)
+{
+  "name": "Food and Dining",
+  "monthlyBudget": 6000.00
+}
+Expected: 200
+
+[G] Create Expense
+Method: POST
+URI: http://localhost:8080/api/users/1/expenses
+Body: Yes (raw -> JSON)
+{
+  "amount": 250.00,
+  "description": "Lunch at office canteen",
+  "expenseDate": "2026-05-10",
+  "categoryId": 1
+}
+Expected: 201
+
+[H] List Expenses (pagination + sorting)
+Method: GET
+URI: http://localhost:8080/api/users/1/expenses?page=0&size=10&sortBy=date&direction=desc
+Body: No
+Expected: 200
+
+[I] Get Expense by ID
+Method: GET
+URI: http://localhost:8080/api/users/1/expenses/1
+Body: No
+Expected: 200
+
+[J] Update Expense
+Method: PUT
+URI: http://localhost:8080/api/users/1/expenses/1
+Body: Yes (raw -> JSON)
+{
+  "amount": 300.00,
+  "description": "Updated lunch expense",
+  "expenseDate": "2026-05-10",
+  "categoryId": 1
+}
+Expected: 200
+
+[K] Search Expenses (all filters example)
+Method: GET
+URI: http://localhost:8080/api/users/1/expenses/search?categoryId=1&startDate=2026-05-01&endDate=2026-05-31&minAmount=100&maxAmount=5000&page=0&size=10&sortBy=date&direction=desc
+Body: No
+Expected: 200
+
+[L] Monthly Summary
+Method: GET
+URI: http://localhost:8080/api/users/1/summary
+Body: No
+Expected: 200
+
+[M] Delete Expense
+Method: DELETE
+URI: http://localhost:8080/api/users/1/expenses/1
+Body: No
+Expected: 200
+
+[N] Delete Category
+Method: DELETE
+URI: http://localhost:8080/api/users/1/categories/1
+Body: No
+Expected: 200
+
+
+6) Quick negative tests (important for interview demo)
+------------------------------------------------------
+1. Invalid email:
+   POST http://localhost:8080/api/users
+   Body:
+   {
+     "name": "Invalid User",
+     "email": "invalid-email"
+   }
+   Expected: 400
+
+2. Future expense date:
+   POST http://localhost:8080/api/users/1/expenses
+   Body:
+   {
+     "amount": 100.00,
+     "description": "Future expense",
+     "expenseDate": "2099-01-01",
+     "categoryId": 1
+   }
+   Expected: 400
+
+3. Try deleting category before deleting related expenses:
+   DELETE http://localhost:8080/api/users/1/categories/1
+   Expected: business validation error (4xx)
+
+
+7) Interview demo script (short)
+--------------------------------
+1. Show app running at GET http://localhost:8080/
+2. Run Create User
+3. Run Create Category
+4. Run Create Expense
+5. Run List/Search/Summary
+6. Run negative tests
+7. Cleanup with delete endpoints
