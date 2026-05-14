@@ -32,9 +32,15 @@
 					"request": {
 						"method": "GET",
 						"url": {
-							"raw": "{{baseUrl}}/",
-							"host": ["{{baseUrl}}"],
-							"path": [""]
+							"raw": "http://localhost:8080/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								""
+							]
 						}
 					}
 				}
@@ -58,9 +64,16 @@
 							"raw": "{\n    \"name\": \"Rahul Sharma\",\n    \"email\": \"rahul.sharma@example.com\"\n}"
 						},
 						"url": {
-							"raw": "{{baseUrl}}/api/users",
-							"host": ["{{baseUrl}}"],
-							"path": ["api", "users"]
+							"raw": "http://localhost:8080/api/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users"
+							]
 						}
 					}
 				},
@@ -69,9 +82,17 @@
 					"request": {
 						"method": "GET",
 						"url": {
-							"raw": "{{baseUrl}}/api/users/{{userId}}",
-							"host": ["{{baseUrl}}"],
-							"path": ["api", "users", "{{userId}}"]
+							"raw": "http://localhost:8080/api/users/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"1"
+							]
 						}
 					}
 				}
@@ -95,9 +116,18 @@
 							"raw": "{\n    \"name\": \"Food\",\n    \"monthlyBudget\": 5000.00\n}"
 						},
 						"url": {
-							"raw": "{{baseUrl}}/api/users/{{userId}}/categories",
-							"host": ["{{baseUrl}}"],
-							"path": ["api", "users", "{{userId}}", "categories"]
+							"raw": "http://localhost:8080/api/users/1/categories",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"1",
+								"categories"
+							]
 						}
 					}
 				},
@@ -106,9 +136,18 @@
 					"request": {
 						"method": "GET",
 						"url": {
-							"raw": "{{baseUrl}}/api/users/{{userId}}/categories",
-							"host": ["{{baseUrl}}"],
-							"path": ["api", "users", "{{userId}}", "categories"]
+							"raw": "http://localhost:8080/api/users/1/categories",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"1",
+								"categories"
+							]
 						}
 					}
 				},
@@ -127,9 +166,19 @@
 							"raw": "{\n    \"name\": \"Food & Dining\",\n    \"monthlyBudget\": 6000.00\n}"
 						},
 						"url": {
-							"raw": "{{baseUrl}}/api/users/{{userId}}/categories/{{categoryId}}",
-							"host": ["{{baseUrl}}"],
-							"path": ["api", "users", "{{userId}}", "categories", "{{categoryId}}"]
+							"raw": "http://localhost:8080/api/users/1/categories/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"1",
+								"categories",
+								"1"
+							]
 						}
 					}
 				},
@@ -138,9 +187,19 @@
 					"request": {
 						"method": "DELETE",
 						"url": {
-							"raw": "{{baseUrl}}/api/users/{{userId}}/categories/{{categoryId}}",
-							"host": ["{{baseUrl}}"],
-							"path": ["api", "users", "{{userId}}", "categories", "{{categoryId}}"]
+							"raw": "http://localhost:8080/api/users/1/categories/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"1",
+								"categories",
+								"1"
+							]
 						}
 					}
 				}
@@ -164,9 +223,18 @@
 							"raw": "{\n    \"amount\": 250.00,\n    \"description\": \"Lunch at office canteen\",\n    \"expenseDate\": \"2025-05-10\",\n    \"categoryId\": 1\n}"
 						},
 						"url": {
-							"raw": "{{baseUrl}}/api/users/{{userId}}/expenses",
-							"host": ["{{baseUrl}}"],
-							"path": ["api", "users", "{{userId}}", "expenses"]
+							"raw": "http://localhost:8080/api/users/1/expenses",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"1",
+								"expenses"
+							]
 						}
 					}
 				},
@@ -175,14 +243,35 @@
 					"request": {
 						"method": "GET",
 						"url": {
-							"raw": "{{baseUrl}}/api/users/{{userId}}/expenses?page=0&size=10&sortBy=date&direction=desc",
-							"host": ["{{baseUrl}}"],
-							"path": ["api", "users", "{{userId}}", "expenses"],
+							"raw": "http://localhost:8080/api/users/1/expenses?page=0&size=10&sortBy=date&direction=desc",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"1",
+								"expenses"
+							],
 							"query": [
-								{ "key": "page", "value": "0" },
-								{ "key": "size", "value": "10" },
-								{ "key": "sortBy", "value": "date" },
-								{ "key": "direction", "value": "desc" }
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "sortBy",
+									"value": "date"
+								},
+								{
+									"key": "direction",
+									"value": "desc"
+								}
 							]
 						}
 					}
@@ -192,9 +281,19 @@
 					"request": {
 						"method": "GET",
 						"url": {
-							"raw": "{{baseUrl}}/api/users/{{userId}}/expenses/{{expenseId}}",
-							"host": ["{{baseUrl}}"],
-							"path": ["api", "users", "{{userId}}", "expenses", "{{expenseId}}"]
+							"raw": "http://localhost:8080/api/users/1/expenses/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"1",
+								"expenses",
+								"1"
+							]
 						}
 					}
 				},
@@ -213,9 +312,19 @@
 							"raw": "{\n    \"amount\": 300.00,\n    \"description\": \"Updated lunch expense\",\n    \"expenseDate\": \"2025-05-10\",\n    \"categoryId\": 1\n}"
 						},
 						"url": {
-							"raw": "{{baseUrl}}/api/users/{{userId}}/expenses/{{expenseId}}",
-							"host": ["{{baseUrl}}"],
-							"path": ["api", "users", "{{userId}}", "expenses", "{{expenseId}}"]
+							"raw": "http://localhost:8080/api/users/1/expenses/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"1",
+								"expenses",
+								"1"
+							]
 						}
 					}
 				},
@@ -224,9 +333,19 @@
 					"request": {
 						"method": "DELETE",
 						"url": {
-							"raw": "{{baseUrl}}/api/users/{{userId}}/expenses/{{expenseId}}",
-							"host": ["{{baseUrl}}"],
-							"path": ["api", "users", "{{userId}}", "expenses", "{{expenseId}}"]
+							"raw": "http://localhost:8080/api/users/1/expenses/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"1",
+								"expenses",
+								"1"
+							]
 						}
 					}
 				}
@@ -240,19 +359,56 @@
 					"request": {
 						"method": "GET",
 						"url": {
-							"raw": "{{baseUrl}}/api/users/{{userId}}/expenses/search?categoryId=1&startDate=2025-05-01&endDate=2025-05-31&minAmount=100&maxAmount=5000&page=0&size=10&sortBy=date&direction=desc",
-							"host": ["{{baseUrl}}"],
-							"path": ["api", "users", "{{userId}}", "expenses", "search"],
+							"raw": "http://localhost:8080/api/users/1/expenses/search?categoryId=1&startDate=2025-05-01&endDate=2025-05-31&minAmount=100&maxAmount=5000&page=0&size=10&sortBy=date&direction=desc",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"1",
+								"expenses",
+								"search"
+							],
 							"query": [
-								{ "key": "categoryId", "value": "1" },
-								{ "key": "startDate", "value": "2025-05-01" },
-								{ "key": "endDate", "value": "2025-05-31" },
-								{ "key": "minAmount", "value": "100" },
-								{ "key": "maxAmount", "value": "5000" },
-								{ "key": "page", "value": "0" },
-								{ "key": "size", "value": "10" },
-								{ "key": "sortBy", "value": "date" },
-								{ "key": "direction", "value": "desc" }
+								{
+									"key": "categoryId",
+									"value": "1"
+								},
+								{
+									"key": "startDate",
+									"value": "2025-05-01"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-05-31"
+								},
+								{
+									"key": "minAmount",
+									"value": "100"
+								},
+								{
+									"key": "maxAmount",
+									"value": "5000"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "sortBy",
+									"value": "date"
+								},
+								{
+									"key": "direction",
+									"value": "desc"
+								}
 							]
 						}
 					}
@@ -262,9 +418,18 @@
 					"request": {
 						"method": "GET",
 						"url": {
-							"raw": "{{baseUrl}}/api/users/{{userId}}/summary",
-							"host": ["{{baseUrl}}"],
-							"path": ["api", "users", "{{userId}}", "summary"]
+							"raw": "http://localhost:8080/api/users/1/summary",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"1",
+								"summary"
+							]
 						}
 					}
 				}
